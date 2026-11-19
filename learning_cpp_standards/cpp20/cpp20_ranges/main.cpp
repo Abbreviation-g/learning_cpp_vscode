@@ -35,6 +35,8 @@ namespace {
 } // namespace
 
 int test_ranges_concepts() {
+    static_assert(std::ranges::range<SimpleRange>);
+    static_assert(!std::ranges::range<NotRange>);
 #ifdef _MSC_VER
     static_assert(std::ranges::range<SimpleRange>);
     static_assert(!std::ranges::range<NotRange>);
@@ -114,7 +116,11 @@ int test_ranges_classes() {
     // std::ranges::views::istream
     auto words = std::istringstream{ "today is yesterday's tomorrow" };
     for (const auto &s : std::views::istream<std::string>(words))
-        std::cout << std::quoted(s, '/') << ' '; // /today/ /is/ /yesterday's/ /tomorrow/
+        std::cout << s << ", "; // today, is, yesterday's, tomorrow, 
+    std::cout << "---------------\n";
+    words = std::istringstream{ "today is yesterday's tomorrow" };
+    for (const auto &s : std::views::istream<std::string>(words))
+        std::cout << std::quoted(s, '/') << ' '; // /today/ /is/ /yesterday's/ /tomorrow/ 
     std::cout << '\n';
 
     // std::views::all
@@ -130,6 +136,7 @@ int test_ranges_classes() {
     const std::ranges::ref_view rv{ tv };
     std::cout << "empty:" << rv.empty() << ",size:" << rv.size() << ",begin:" << *rv.begin() << ",end:" << *(rv.end() - 1) << ",data:" << rv.data()
               << std::endl; // empty:0,size:5,begin:M,end:y,data:Messy_Test
+    std::cout.write(rv.data(), rv.size()); // Messy
     for (const auto c : rv)
         std::cout << c; // Messy
     std::cout << std::endl;
@@ -152,25 +159,27 @@ int test_ranges_classes() {
 
     // std::ranges::join_view
     const std::vector<std::vector<int>> v{ { 1, 2 }, { 3, 4, 5 }, { 6 }, { 7, 8, 9 } };
+    std::cout << "auto jv = std::ranges::join_view(v);\n";
     auto jv = std::ranges::join_view(v);
-#ifdef __linux__
     for (int const e : jv)
-        std::cout << e << ' ';
+        std::cout << e << ' '; // 1 2 3 4 5 6 7 8 9 
     std::cout << std::endl;
-#endif
 
     // std::views::counted
     const int a[]{ 1, 2, 3, 4, 5, 6, 7 };
+    std::cout << "std::views::counted(a, 3)\n";
     for (int i : std::views::counted(a, 3))
         std::cout << i << ' '; // 1 2 3
     std::cout << std::endl;
 
     // std::views::elements
     const std::vector<std::tuple<int, char>> vt{ { 1, 'A' }, { 2, 'B' }, { 3, 'C' }, { 4, 'D' }, { 5, 'E' } };
+    std::cout << "std::views::elements<0>(vt)\n";
     for (int const e : std::views::elements<0>(vt))
         std::cout << e << ' '; // 1 2 3 4 5
     std::cout << std::endl;
 
+    std::cout << "std::views::elements<1>(vt)\n";
     for (char const e : vt | std::views::elements<1>)
         std::cout << e << ' '; // A B C D E
     std::cout << std::endl;
@@ -196,9 +205,13 @@ int test_ranges_classes() {
 
 // (8).std::ranges::data 、std::ranges::cdata：获取指向连续range开头的指针。
 int test_ranges_customization_point_objects() {
+    std::cout << "--------------------------------\n";
+    std::cout << "int test_ranges_customization_point_objects()\n";
     // std::ranges::begin
     std::vector v{ 3, 1, 4, 9, 6 };
     auto vi = std::ranges::begin(v);
+    auto vi2 = std::ranges::cbegin(v); // const_iterator
+    // *vi2  = 999; // error
     std::cout << *vi << std::endl; // 3
     *(++vi) = 66;
     std::cout << v[1] << std::endl; // 66
@@ -217,7 +230,7 @@ int test_ranges_customization_point_objects() {
     auto vj = std::ranges::rbegin(v);
     std::cout << *vj << std::endl; // 88
     *(++vj) = 33;
-    std::cout << v[3] << std::endl;
+    std::cout << v[3] << std::endl; // 66
 
     // std::ranges::rend
     vj = std::ranges::rend(v);

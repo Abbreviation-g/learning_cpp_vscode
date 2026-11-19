@@ -11,6 +11,7 @@
                 "CMAKE_C_COMPILER": "gcc",
                 "CMAKE_CXX_COMPILER": "g++",
                 "CMAKE_MAKE_PROGRAM": "mingw32-make",
+                "CMAKE_CXX_FLAGS": "",
                 "CMAKE_BUILD_TYPE": "Debug",
                 "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
             }
@@ -24,6 +25,7 @@
                 "CMAKE_CXX_COMPILER": "C:/sw/clang+llvm-22.1.0-x86_64-pc-windows-msvc/bin/clang++.exe",
                 "CMAKE_C_COMPILER": "C:/sw/clang+llvm-22.1.0-x86_64-pc-windows-msvc/bin/clang.exe",
                 "CMAKE_MAKE_PROGRAM": "C:/msys64/ucrt64/bin/ninja.exe",
+                "CMAKE_CXX_FLAGS": "",
                 "CMAKE_BUILD_TYPE": "Debug",
                 "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
             }
@@ -34,13 +36,15 @@
             "name": "mingwbuild",
             "displayName": "Build with MinGW (C++17)",
             "description": "Build the project using the mingw configure preset.",
-            "configurePreset": "mingw"
+            "configurePreset": "mingw",
+            "jobs": 2
         },
         {
             "name": "clangbuild",
             "displayName": "Build with Ninja/Clang (C++17)",
             "description": "Build the project using the ninja-clang configure preset.",
-            "configurePreset": "ninja-clang"
+            "configurePreset": "ninja-clang",
+            "jobs": 2
         }
     ]
 }

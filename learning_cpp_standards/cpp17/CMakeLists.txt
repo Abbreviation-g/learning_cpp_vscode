@@ -124,3 +124,7 @@ add_executable(cpp17_constexpr_if cpp17_constexpr_if/main.cpp)
 
 # c++17 内联变量
 add_executable(cpp17_inline_variables cpp17_inline_variables/main.cpp cpp17_inline_variables/constants.cpp)
+# 仅仅针对cpp17_inline_variables这一个target开启O1级别编译优化
+target_compile_options(cpp17_inline_variables PRIVATE
+    -O1
+)

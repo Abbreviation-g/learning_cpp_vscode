@@ -43,3 +43,33 @@ add_executable(cpp20_span cpp20_span/main.cpp)
 # C++20中头文件syncstream的使用
 add_executable(cpp20_syncstream cpp20_syncstream/main.cpp)
 target_link_libraries(cpp20_syncstream Threads::Threads)
+
+# C++20中头文件numbers的使用
+add_executable(cpp20_numbers cpp20_numbers/main.cpp)
+
+# C++20中头文件format的使用
+add_executable(cpp20_format cpp20_format/main.cpp)
+
+# C++20中头文件concepts的使用
+add_executable(cpp20_concepts cpp20_concepts/main.cpp)
+
+# C++20中头文件compare的使用
+add_executable(cpp20_compare cpp20_compare/main.cpp)
+
+# cpp20_feature_test_macros
+add_executable(cpp20_feature_test_macros cpp20_feature_test_macros/main.cpp)
+
+# C++20中的三向比较运算符(three-way comparison operator)
+add_executable(cpp20_comparison_three_way cpp20_comparison_three_way/main.cpp)
+
+# C++20中的指定初始化器(designated initializers)
+add_executable(cpp20_designated_initializers cpp20_designated_initializers/main.cpp)
+
+# C++20中的基于范围的for循环(range-based for loop)
+add_executable(cpp20_range_based_for_loop cpp20_range_based_for_loop/main.cpp)
+
+# C++20中的consteval说明符
+add_executable(cpp20_consteval cpp20_consteval/main.cpp)
+
+# c++20 静态初始化 constinit
+add_executable(cpp20_constinit cpp20_constinit/main.cpp)
