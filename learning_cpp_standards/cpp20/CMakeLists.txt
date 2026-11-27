@@ -73,3 +73,10 @@ add_executable(cpp20_consteval cpp20_consteval/main.cpp)
 
 # c++20 静态初始化 constinit
 add_executable(cpp20_constinit cpp20_constinit/main.cpp)
+
+# C++20 协程机制（Coroutines）
+add_executable(cpp20_coroutines 
+cpp20_coroutines/main.cpp 
+cpp20_coroutines/fibonaccci.cpp 
+cpp20_coroutines/fibonacci_coroutinue.cpp 
+cpp20_coroutines/event_loop.cpp)
