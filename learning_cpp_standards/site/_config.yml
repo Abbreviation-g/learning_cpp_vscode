@@ -1,0 +1,8 @@
+title: C++ 标准特性学习工程
+description: 按 C++11、C++14、C++17、C++20 和 C++23 分类的示例与工程使用说明
+url: https://abbreviation-g.github.io
+baseurl: /learning_cpp_vscode
+theme: minima
+markdown: kramdown
+exclude:
+  - build_site.py
