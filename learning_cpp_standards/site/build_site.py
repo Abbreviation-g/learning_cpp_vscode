@@ -10,13 +10,13 @@ INDEX_PATH = SITE_DIR / "index.md"
 content = README_PATH.read_text(encoding="utf-8")
 source_link = f"{REPOSITORY_URL}/blob/main/learning_cpp_standards/"
 content = re.sub(
-    r"\\]\\(((?:cpp11|cpp11_mysql|cpp14|cpp17|cpp20|cpp23)/[^)]+\\.cpp)\\)",
+    r"\]\(((?:cpp11|cpp11_mysql|cpp14|cpp17|cpp20|cpp23)/[^)]+\.cpp)\)",
     lambda match: f"]({source_link}{match.group(1)})",
     content,
 )
 content = content.replace(
     "## 工程目录",
-    f"项目源码：[GitHub 仓库]({REPOSITORY_URL})。\\n\\n## 工程目录",
+    f"项目源码：[GitHub 仓库]({REPOSITORY_URL})。\n\n## 工程目录",
     1,
 )
 
