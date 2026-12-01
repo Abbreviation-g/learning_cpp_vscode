@@ -80,3 +80,18 @@ cpp20_coroutines/main.cpp
 cpp20_coroutines/fibonaccci.cpp 
 cpp20_coroutines/fibonacci_coroutinue.cpp 
 cpp20_coroutines/event_loop.cpp)
+
+# C++20中的约束与概念
+add_executable(cpp20_constraint cpp20_constraint/main.cpp cpp20_constraint/my_concept.cpp)
+
+# C++20中的简写函数模板(abbreviated function template)
+add_executable(cpp20_abbreviated_function_template cpp20_abbreviated_function_template/main.cpp)
+
+# C++20中lambda表达式新增加支持的features
+add_executable(cpp20_lambda cpp20_lambda/main.cpp)
+
+# C++20中支持的非类型模板参数
+add_executable(cpp20_template_variable cpp20_template_variable/main.cpp)
+
+# C++20中头文件bit的使用
+add_executable(cpp20_bit cpp20_bit/main.cpp)

@@ -300,6 +300,7 @@ namespace ns1 {
         static_assert(std::is_rvalue_reference_v<int&&>);
     }
 } // namespace ns1
+
 int main() {
     ns1::test_swapable();
     ns1::test_concepts_comparison();

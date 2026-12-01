@@ -84,7 +84,7 @@ namespace ns2 {
 } // namespace ns2
 int main() {
     ns1::test();
-    ns2::test();W
+    ns2::test();
 }
 
 // 总结
