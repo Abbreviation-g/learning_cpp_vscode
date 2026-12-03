@@ -55,3 +55,15 @@ endif()
 
 # C++23中引入的deducing this的使用
 add_executable(cpp23_deducing_this cpp23_deducing_this/main.cpp)
+
+# C++23中的多维下标运算符的使用
+add_executable(cpp23_multidimensional_subscript_operator cpp23_multidimensional_subscript_operator/main.cpp)
+
+# C++23中if consteval的使用
+add_executable(cpp23_if_consteval cpp23_if_consteval/main.cpp)
+
+# C++23中头文件expected的使用
+add_executable(cpp23_expected cpp23_expected/main.cpp)
+
+# C++23中头文件flat_map的使用
+add_executable(cpp23_flat_map cpp23_flat_map/main.cpp)

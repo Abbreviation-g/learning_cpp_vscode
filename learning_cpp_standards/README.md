@@ -20,24 +20,26 @@
 ```
 
 每个 `cppXX` 子工程都包含自己的 `CMakeLists.txt`、`CMakePresets.json` 和 `.vscode/` 配置。多数示例放在以特性命名的目录下，例如 `cpp17/cpp17_structured_binding/main.cpp`；在 `CMakeLists.txt` 中注册的示例对应独立的 CMake executable target。
+逐 target 的特性解析、关键代码和源码链接整理在 docs/cpp-feature-guides/ 目录中，共 103 份 Markdown 文档。
 
 ## 各标准示例内容
 
 下表概括本仓库当前已有的示例，并非相应标准全部特性的清单。最后一列是对应 CMake 工程中的可执行 target 数量。
+五个标准子工程共有 102 个 target；独立 cpp11_mysql 另有 1 个 target，不进入根目录汇总构建。
 
 | 标准 | 主要示例主题 | 示例数 |
 | --- | --- | ---: |
-| C++11 | `auto` / `decltype`、lambda、范围 `for`、右值引用与移动语义、智能指针、强类型枚举、列表初始化、`constexpr`、`noexcept`、线程/互斥锁/条件变量/原子操作、`chrono`、自定义字面量等 | 36 |
+| C++11 | auto / decltype、lambda、范围 for、右值引用与移动语义、智能指针、强类型枚举、列表初始化、constexpr、noexcept、引用限定符、线程同步、chrono、自定义字面量等 | 37 |
 | C++14 | 泛型 lambda、放宽的 `constexpr`、变量模板、二进制字面量、`auto` 返回类型推导、自定义字面量、透明比较器、`unique_ptr` 改进等 | 10 |
 | C++17 | 结构化绑定、带初始化语句的 `if` / `switch`、折叠表达式、`if constexpr`、类模板参数推导、内联变量、`optional` / `variant` / `any`、`string_view`、`filesystem`、`charconv`、并行算法等 | 31 |
-| C++20 | concepts、ranges、协程、`jthread`、`span`、`format`、`source_location`、`consteval` / `constinit`、三向比较、指定初始化、`syncstream` 等 | 16 |
-| C++23 | `cpp23_common` 演示拷贝/移动构造和赋值；`cpp23_import` 演示 `import std;` 标准库模块 | 2 |
+| C++20 | concepts、ranges、协程、jthread、span、format、source_location、consteval / constinit、三向比较、指定初始化、缩写函数模板、bit 等 | 21 |
+| C++23 | deducing this、import std 标准库模块，以及对象语义演示 | 3 |
 
 ## 各标准下每个示例工程的介绍
 
 以下按 CMake target 列出当前工程注册的每个示例。点开 target 名称可以直接查看对应源码；除特别说明外，源码位于同名目录的 `main.cpp` 中。
 
-### C++11（36 个示例）
+### C++11（37 个示例）
 
 | 示例工程 | 内容介绍 |
 | --- | --- |
@@ -77,6 +79,7 @@
 | [cpp11_thread](cpp11/cpp11_thread/main.cpp) | 创建和管理 `std::thread`，并演示线程启动与汇合。 |
 | [cpp11_convert](cpp11/cpp11_convert/main.cpp) | 使用标准库函数在数值与字符串之间转换。 |
 | [cpp11_chrono](cpp11/cpp11_chrono/main.cpp) | 使用 `std::chrono` 表示时钟、时间点和时间间隔。 |
+| [cpp11_reference_qualifiers](cpp11/cpp11_reference_qualifiers/main.cpp) | 用成员函数引用限定符按左值/右值调用区分返回引用或值，避免临时对象产生悬空引用。 |
 
 ### C++14（10 个示例）
 
@@ -129,7 +132,7 @@
 | [cpp17_constexpr_if](cpp17/cpp17_constexpr_if/main.cpp) | 用 `if constexpr` 在编译期选择分支，并丢弃不适用于当前类型的代码。 |
 | [cpp17_inline_variables](cpp17/cpp17_inline_variables/main.cpp) | 定义可安全放在头文件中的 inline 变量，避免多翻译单元重复定义。 |
 
-### C++20（16 个示例）
+### C++20（21 个示例）
 
 | 示例工程 | 内容介绍 |
 | --- | --- |
@@ -149,21 +152,27 @@
 | [cpp20_consteval](cpp20/cpp20_consteval/main.cpp) | 用 `consteval` 声明立即函数，要求调用在编译期完成求值。 |
 | [cpp20_constinit](cpp20/cpp20_constinit/main.cpp) | 用 `constinit` 要求静态或线程存储期变量进行常量初始化。 |
 | [cpp20_coroutines](cpp20/cpp20_coroutines/main.cpp) | 使用协程机制及 `co_await` / `co_yield` 支持挂起与恢复；该 target 由多个源文件组成。 |
+| [cpp20_constraint](cpp20/cpp20_constraint/main.cpp) | 使用 requires 子句、requires-expression 和概念约束模板参数。 |
+| [cpp20_abbreviated_function_template](cpp20/cpp20_abbreviated_function_template/main.cpp) | 用带或不带 concept 约束的 auto 形参简写函数模板。 |
+| [cpp20_lambda](cpp20/cpp20_lambda/main.cpp) | 对照 C++20 显式 this 捕获与按值捕获 *this。 |
+| [cpp20_template_variable](cpp20/cpp20_template_variable/main.cpp) | 演示浮点值和结构化类类型非类型模板参数。 |
+| [cpp20_bit](cpp20/cpp20_bit/main.cpp) | 使用 <bit> 中的字节序、位转换、位宽和位旋转等操作。 |
 
-### C++23（2 个示例）
+### C++23（3 个示例）
 
 | 示例工程 | 内容介绍 |
 | --- | --- |
 | [cpp23_common](cpp23/cpp23_common/main.cpp) | 观察构造、拷贝/移动构造、赋值和析构的调用顺序；这是放在 C++23 工程中的对象语义演示，不是 C++23 新增语法。 |
 | [cpp23_import](cpp23/cpp23_import/main.cpp) | 使用 `import std;` 导入标准库模块，展示 C++23 标准库模块的基本写法。 |
+| [cpp23_deducing_this](cpp23/cpp23_deducing_this/main.cpp) | 使用显式对象参数推导调用对象类型和值类别，简化成员重载并支持递归 lambda。 |
 
 ### 附加工程：C++11 MySQL 客户端
 
 [`cpp11_mysql`](cpp11_mysql/src/main.cpp) 不属于根目录汇总构建，也不是单独的语言特性示例。它通过 MySQL C 客户端 API 连接本机服务、执行 `SELECT VERSION()` 并显示服务器版本；构建和连接配置见[构建可选的 MySQL 示例](#构建可选的-mysql-示例)。
 
-> **标准兼容性说明：** `cpp14_aggregate_class` 和 `cpp14_shared_lock` 两个示例使用了 `std::format`，因此实际需要 C++20。它们在 CMake 中单独声明了所需编译标准；`cpp14` 工程其余部分仍以 C++14 为默认标准。
+> **标准兼容性说明：** cpp14_aggregate_class 和 cpp14_shared_lock 使用 std::format，CMake 单独要求 C++20；cpp14_unique_ptr 源文件还含 C++17 折叠表达式，但 target 未单独声明更高标准，严格 C++14 构建可能需要调整该段。
 >
-> C++23 目录目前是少量示例，不代表完整的 C++23 特性覆盖。`import std;` 还依赖编译器和标准库的模块实现，当前示例按 GCC/libstdc++ 的模块方式配置。
+> cpp23_common 是对象语义演示，不是 C++23 新特性。C++23 目录目前是少量示例，不代表完整的 C++23 特性覆盖；import std 还依赖编译器和标准库模块实现，当前示例按 GCC/libstdc++ 配置。
 
 ## 环境准备
 
