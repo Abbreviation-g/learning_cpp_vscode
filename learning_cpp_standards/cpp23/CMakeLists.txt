@@ -52,3 +52,6 @@ elseif(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     # Clang: 模块支持需显式启用 (若使用 libc++ 的 std 模块场景)
     target_compile_options(cpp23_import PRIVATE -fmodules)
 endif()
+
+# C++23中引入的deducing this的使用
+add_executable(cpp23_deducing_this cpp23_deducing_this/main.cpp)

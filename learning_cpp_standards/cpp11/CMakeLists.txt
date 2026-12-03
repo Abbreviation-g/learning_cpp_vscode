@@ -134,3 +134,6 @@ add_executable(cpp11_convert cpp11_convert/main.cpp)
 
 # c++11 处理日期和时间的chrono库
 add_executable(cpp11_chrono cpp11_chrono/main.cpp)
+
+# C++11 引用限定符
+add_executable(cpp11_reference_qualifiers cpp11_reference_qualifiers/main.cpp)
