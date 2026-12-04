@@ -67,3 +67,33 @@ add_executable(cpp23_expected cpp23_expected/main.cpp)
 
 # C++23中头文件flat_map的使用
 add_executable(cpp23_flat_map cpp23_flat_map/main.cpp)
+
+# C++23中头文件flat_set的使用
+add_executable(cpp23_flat_set cpp23_flat_set/main.cpp)
+
+# C++23中模版类std::generator的使用
+add_executable(cpp23_generator cpp23_generator/main.cpp)
+
+# C++23中头文件mdspan的使用
+add_executable(cpp23_mdspan cpp23_mdspan/main.cpp)
+
+# C++23中头文件print的使用
+add_executable(cpp23_print cpp23_print/main.cpp)
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+# 根因是 MinGW 的 std::print 实现依赖 libstdc++exp.a，但原 CMake 链接阶段没有链接该库。
+    target_link_libraries(cpp23_print PRIVATE stdc++exp)
+endif()
+
+# C++23中头文件spanstream的使用
+add_executable(cpp23_spanstream cpp23_spanstream/main.cpp)
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+# 根因是 MinGW 的 std::print 实现依赖 libstdc++exp.a，但原 CMake 链接阶段没有链接该库。
+    target_link_libraries(cpp23_spanstream PRIVATE stdc++exp)
+endif()
+
+# C++23中头文件stacktrace的使用
+add_executable(cpp23_stacktrace cpp23_stacktrace/main.cpp)
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+# 根因是 MinGW 的 std::print 实现依赖 libstdc++exp.a，但原 CMake 链接阶段没有链接该库。
+    target_link_libraries(cpp23_stacktrace PRIVATE stdc++exp)
+endif()

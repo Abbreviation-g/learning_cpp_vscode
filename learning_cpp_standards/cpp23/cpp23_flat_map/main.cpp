@@ -78,13 +78,12 @@ int test_flat_multimap() {
     std::flat_multimap<int, std::string> data{ { 1, "apple" }, { 2, "banana" }, { 1, "orange" },
         { 3, "grape" }, { 2, "pear" } };
 
-    for (const auto &[key, value] : data) {
-        std::cout << key << " : " << value << std::endl;
-    }
+    print_map(data);
 
     data.insert({ 1, "watermelon" });
     data.emplace(2, "peach");
 
+    std::cout << "---"<<std::endl;
     auto [first, last] = data.equal_range(1);
     for (auto iter = first; iter != last; ++iter) {
         std::cout << iter->first << " : " << iter->second << std::endl;
@@ -94,9 +93,7 @@ int test_flat_multimap() {
 
     data.erase(2);
 
-    for (const auto &[key, value] : data) {
-        std::cout << key << " : " << value << std::endl;
-    }
+    print_map(data);
 
     std::flat_multimap<int, Test> map2{ { 1, { 1 } }, { 2, { 2 } } };
     print_map(map2);
