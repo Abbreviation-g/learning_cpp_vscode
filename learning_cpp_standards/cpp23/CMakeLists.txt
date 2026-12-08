@@ -97,3 +97,10 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
 # 根因是 MinGW 的 std::print 实现依赖 libstdc++exp.a，但原 CMake 链接阶段没有链接该库。
     target_link_libraries(cpp23_stacktrace PRIVATE stdc++exp)
 endif()
+
+# C++23中头文件stdfloat的使用
+add_executable(cpp23_stdfloat cpp23_stdfloat/main.cpp)
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+# 根因是 MinGW 的 std::print 实现依赖 libstdc++exp.a，但原 CMake 链接阶段没有链接该库。
+    target_link_libraries(cpp23_stdfloat PRIVATE stdc++exp)
+endif()

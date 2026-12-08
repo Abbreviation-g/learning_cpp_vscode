@@ -137,3 +137,6 @@ add_executable(cpp11_chrono cpp11_chrono/main.cpp)
 
 # C++11 引用限定符
 add_executable(cpp11_reference_qualifiers cpp11_reference_qualifiers/main.cpp)
+
+# C++11 线程局部存储（TLS）
+add_executable(cpp11_thread_local cpp11_thread_local/main.cpp)
