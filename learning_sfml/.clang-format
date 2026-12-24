@@ -1,0 +1,378 @@
+# https://clang.llvm.org/docs/ClangFormatStyleOptions.html
+
+# 作用语言：此配置主要约束 C++ 源代码的 clang-format 格式化行为。
+Language: Cpp
+
+# 基础风格：该文件保留 Google 风格中的大部分默认值，以下选项逐项覆盖默认行为。
+# BasedOnStyle: Google
+
+# 访问修饰符缩进：相对类作用域向左缩进 4 个空格（如 public:、private:）。
+AccessModifierOffset: -4
+
+# 左括号后的参数不强制按特定方式对齐。
+AlignAfterOpenBracket: DontAlign
+
+# 连续宏定义不逐列对齐。
+AlignConsecutiveMacros: true
+
+# 连续赋值语句不逐列对齐。
+AlignConsecutiveAssignments: false
+
+# 连续变量声明不逐列对齐。
+AlignConsecutiveDeclarations: false
+
+# 换行的反斜杠转义符统一靠左对齐。
+AlignEscapedNewlines: Left
+
+# 多行表达式中的操作数尽量对齐。
+AlignOperands: true
+
+# 行尾注释不进行额外对齐。
+AlignTrailingComments: false
+
+# 函数参数过多时允许全部参数放到下一行。
+AllowAllArgumentsOnNextLine: true
+
+# 构造函数初始化列表过多时允许全部初始化项放到下一行。
+AllowAllConstructorInitializersOnNextLine: true
+
+# 函数声明参数过多时允许全部参数放到下一行。
+AllowAllParametersOfDeclarationOnNextLine: true
+
+# 短代码块不允许压缩到一行。
+AllowShortBlocksOnASingleLine: false
+
+# 短 case 标签不允许压缩到一行。
+AllowShortCaseLabelsOnASingleLine: false
+
+# 仅允许空函数写成单行；简单语句函数不压缩到单行。
+AllowShortFunctionsOnASingleLine: Empty
+
+# 短 lambda 允许全部内容写在一行。
+AllowShortLambdasOnASingleLine: All
+
+# 短 if 语句不允许压缩到单行。
+AllowShortIfStatementsOnASingleLine: false
+
+# 短循环语句不允许压缩到单行。
+AllowShortLoopsOnASingleLine: false
+
+# 函数定义的返回类型不采用特殊换行方式。
+AlwaysBreakAfterDefinitionReturnType: None
+
+# 函数声明的返回类型不强制单独放一行。
+AlwaysBreakAfterReturnType: None
+
+# 多行字符串开头不强制在字符串前换行。
+AlwaysBreakBeforeMultilineStrings: false
+
+# 模板声明尽量在声明后换行。
+AlwaysBreakTemplateDeclarations: Yes
+
+# 参数列表允许按接近原始布局分箱排列，而不是强制每行一个参数。
+BinPackArguments: true
+
+# 参数声明允许按接近原始布局分箱排列。
+BinPackParameters: true
+
+# 花括号换行细节配置。
+BraceWrapping:
+  # case 标签后不强制换行。
+  AfterCaseLabel: false
+  # 类定义的左花括号后换行。
+  AfterClass: true
+  # if、for、switch 等控制语句的左花括号后换行。
+  AfterControlStatement: true
+  # 枚举定义的左花括号后换行。
+  AfterEnum: true
+  # 函数定义的左花括号后换行。
+  AfterFunction: true
+  # 命名空间的左花括号后换行。
+  AfterNamespace: true
+  # ObjC 声明的左花括号不强制换行。
+  AfterObjCDeclaration: false
+  # 结构体定义的左花括号后换行。
+  AfterStruct: true
+  # 联合体定义的左花括号后换行。
+  AfterUnion: true
+  # extern 块的左花括号不强制换行。
+  AfterExternBlock: false
+  # catch 前不强制换行。
+  BeforeCatch: false
+  # else 前强制换行。
+  BeforeElse: true
+  # 花括号本身不额外缩进。
+  IndentBraces: false
+  # 空函数体不拆成多行。
+  SplitEmptyFunction: false
+  # 空类、结构体或联合体记录允许拆成多行。
+  SplitEmptyRecord: true
+  # 空命名空间允许拆成多行。
+  SplitEmptyNamespace: true
+
+# 二元运算符不采用特殊的前置换行策略。
+BreakBeforeBinaryOperators: None
+
+# 左花括号采用附着式，放在前一个语法元素之后。
+BreakBeforeBraces: Attach
+
+# 继承逗号之前不换行。
+BreakBeforeInheritanceComma: false
+
+# 继承列表在冒号之后换行。
+BreakInheritanceList: BeforeColon
+
+# 三元运算符换行时，运算符放在下一行之前。
+BreakBeforeTernaryOperators: true
+
+# 构造函数初始化列表使用逗号分隔时不因逗号而换行。
+BreakConstructorInitializersBeforeComma: false
+
+# 构造函数初始化列表在冒号处换行。
+BreakConstructorInitializers: BeforeColon
+
+# Java 字段注解不强制拆行。
+BreakAfterJavaFieldAnnotations: false
+
+# 字符串字面量过长时允许换行。
+BreakStringLiterals: true
+
+# 每行的软限制为 100 个字符；超过时格式化器会按规则尝试换行。
+ColumnLimit: 100
+
+# 以下注释语法保留为 IWYU（include-what-you-use）控制注释，不重新排版。
+CommentPragmas: '^ IWYU pragma:'
+
+# 不压缩连续命名空间。
+CompactNamespaces: false
+
+# 构造函数初始化项不强制全部放在一行，也不强制每项单独占一行。
+ConstructorInitializerAllOnOneLineOrOnePerLine: false
+
+# 构造函数初始化列表缩进宽度为 4 个空格。
+ConstructorInitializerIndentWidth: 4
+
+# 延续行缩进宽度为 4 个空格。
+ContinuationIndentWidth: 4
+
+# 不使用 C++11 花括号列表的固定紧凑格式。
+Cpp11BracedListStyle: false
+
+# 不根据现有代码推导指针星号或引用符号的对齐位置。
+DerivePointerAlignment: false
+
+# 正常启用格式化；true 会完全禁用 clang-format。
+DisableFormat: false
+
+# 不启用实验性的参数打包自动检测。
+ExperimentalAutoDetectBinPacking: false
+
+# 自动补充末尾命名空间注释，例如 // namespace foo。
+FixNamespaceComments: true
+
+# 额外识别以下宏用于 foreach 循环格式化。
+ForEachMacros:
+  - foreach
+  - Q_FOREACH
+  - BOOST_FOREACH
+
+# 对相同类型的头文件进行分组整理。
+IncludeBlocks: Regroup
+
+# 头文件分组优先级规则：同组和分组顺序由正则表达式及 Priority 决定。
+IncludeCategories:
+  # 第三方或扩展头文件中的 ext 目录优先级为 2。
+  - Regex: '^<ext/.*\.h>'
+    Priority: 2
+  # 以点 h 结尾的尖括号头文件优先级为 1。
+  - Regex: '^<.*\.h>'
+    Priority: 1
+  # 其他尖括号头文件优先级为 2。
+  - Regex: '^<.*'
+    Priority: 2
+  # 未匹配前述规则的头文件优先级为 3。
+  - Regex: '.*'
+    Priority: 3
+
+# 源文件名以 test 或 unittest 为后缀时可识别为对应头文件的主文件。
+IncludeIsMainRegex: '([-_](test|unittest))?$'
+
+# switch 中的 case 标签不额外缩进。
+IndentCaseLabels: false
+
+# 预处理指令不进行额外缩进。
+IndentPPDirectives: None
+
+# 基础缩进宽度为 4 个空格。
+IndentWidth: 4
+
+# 包含换行的函数名不额外缩进。
+IndentWrappedFunctionNames: false
+
+# JavaScript 字符串引号保持原样，不强制转换。
+JavaScriptQuotes: Leave
+
+# JavaScript import 语句允许按需要换行。
+JavaScriptWrapImports: true
+
+# 代码块开头不保留额外空行。
+KeepEmptyLinesAtTheStartOfBlocks: false
+
+# 宏块开始标记为空，不指定自定义宏块起始名称。
+MacroBlockBegin: ''
+
+# 宏块结束标记为空，不指定自定义宏块结束名称。
+MacroBlockEnd: ''
+
+# 文件中连续保留的最大空行数为 1。
+MaxEmptyLinesToKeep: 1
+
+# 命名空间内部不额外缩进。
+NamespaceIndentation: None
+
+# ObjC 协议列表不进行参数式分箱。
+ObjCBinPackProtocolList: Never
+
+# ObjC 代码块缩进宽度为 4 个空格。
+ObjCBlockIndentWidth: 4
+
+# ObjC property 关键字后不添加空格。
+ObjCSpaceAfterProperty: false
+
+# ObjC protocol 列表方括号前添加空格。
+ObjCSpaceBeforeProtocolList: true
+
+# 首次赋值换行的惩罚值为 2。
+PenaltyBreakAssignment: 2
+
+# 在函数第一个调用参数前换行的惩罚值为 1。
+PenaltyBreakBeforeFirstCallParameter: 1
+
+# 在注释处换行的惩罚值为 300。
+PenaltyBreakComment: 300
+
+# 在 << 运算符首次换行的惩罚值为 120。
+PenaltyBreakFirstLessLess: 120
+
+# 字符串字面量换行的惩罚值为 1000。
+PenaltyBreakString: 1000
+
+# 模板声明换行的惩罚值为 10。
+PenaltyBreakTemplateDeclaration: 10
+
+# 超出每行字符限制的惩罚值为 1000000，尽量避免超限。
+PenaltyExcessCharacter: 1000000
+
+# 将返回类型单独放一行的惩罚值为 200。
+PenaltyReturnTypeOnItsOwnLine: 200
+
+# 指针星号和引用符号靠右对齐，如 int* ptr、int& ref。
+PointerAlignment: Right
+
+# 原始字符串字面量格式规则；按语言和分隔符识别。
+RawStringFormats:
+  # C++ 原始字符串的语言标识及分隔符。
+  - Language: Cpp
+    Delimiters:
+      - cc
+      - CC
+      - cpp
+      - Cpp
+      - CPP
+      - 'c++'
+      - 'C++'
+    # 不强制使用特定规范分隔符。
+    CanonicalDelimiter: ''
+    # 使用 Google 风格处理该类型的原始字符串。
+    BasedOnStyle: google
+  # TextProto 原始字符串的语言标识及分隔符。
+  - Language: TextProto
+    Delimiters:
+      - pb
+      - PB
+      - proto
+      - PROTO
+    # 可以由以下函数包裹并识别为 protobuf 内容。
+    EnclosingFunctions:
+      - EqualsProto
+      - EquivToProto
+      - PARSE_PARTIAL_TEXT_PROTO
+      - PARSE_TEST_PROTO
+      - PARSE_TEXT_PROTO
+      - ParseTextOrDie
+      - ParseTextProtoOrDie
+    # 不强制使用特定规范分隔符。
+    CanonicalDelimiter: ''
+    # 使用 Google 风格处理该类型的原始字符串。
+    BasedOnStyle: google
+
+# 对普通注释重新自动换行。
+ReflowComments: true
+
+# 不自动排序 #include 头文件。
+SortIncludes: false
+
+# 自动排序 using 声明。
+SortUsingDeclarations: true
+
+# C 风格类型转换后不添加空格，如 (int)value。
+SpaceAfterCStyleCast: false
+
+# 逻辑非运算符后不添加空格，如 !value。
+SpaceAfterLogicalNot: false
+
+# template 关键字后不添加空格。
+SpaceAfterTemplateKeyword: false
+
+# 赋值运算符前保留空格。
+SpaceBeforeAssignmentOperators: true
+
+# C++11 花括号列表前不添加空格。
+SpaceBeforeCpp11BracedList: false
+
+# 构造函数初始化冒号前保留空格。
+SpaceBeforeCtorInitializerColon: true
+
+# 继承冒号前保留空格。
+SpaceBeforeInheritanceColon: true
+
+# 控制语句的左括号前保留空格，如 if (...) 和 for (...)。
+SpaceBeforeParens: ControlStatements
+
+# 基于范围的 for 循环冒号前保留空格。
+SpaceBeforeRangeBasedForLoopColon: true
+
+# 空圆括号内部不添加空格。
+SpaceInEmptyParentheses: false
+
+# 行尾注释前至少保留 1 个空格。
+SpacesBeforeTrailingComments: 1
+
+#尖括号内部不添加空格。
+SpacesInAngles: false
+
+# 容器字面量内部保留空格，如 { 1, 2 }。
+SpacesInContainerLiterals: true
+
+# C 风格类型转换括号内部不添加空格。
+SpacesInCStyleCastParentheses: false
+
+# 普通圆括号内部不添加空格。
+SpacesInParentheses: false
+
+# 方括号内部不添加空格。
+SpacesInSquareBrackets: false
+
+# 按 C++11 语法级别解释格式规则。
+Standard: Cpp11
+
+# 将以下宏视为语句宏，以便保持格式完整。
+StatementMacros:
+  - Q_UNUSED
+  - QT_REQUIRE_VERSION
+
+# 制表位宽度为 4 个空格。
+TabWidth: 4
+
+# 缩进不使用 Tab 字符，只使用空格。
+UseTab: Never
