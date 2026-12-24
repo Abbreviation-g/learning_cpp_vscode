@@ -8,6 +8,7 @@
 #include <cassert>
 #include <cstddef>
 #include <iostream>
+#include <utility>
 #include <vector>
 
 namespace multidimensional_subscript_operator_ {
@@ -20,15 +21,11 @@ namespace multidimensional_subscript_operator_ {
 
     public:
         Martix(std::size_t rows, std::size_t cols) : rows_(rows), cols_(cols), data_(rows * cols) {}
-        T &operator[](std::size_t row, std::size_t col) {
-            assert(row < rows_);
-            assert(col < cols_);
-            return data_[(row * cols_) + col];
-        }
-        const T &operator[](std::size_t row, std::size_t col) const {
-            assert(row < rows_);
-            assert(col < cols_);
-            return data_[(row * cols_) + col];
+        template<typename Self>
+        decltype(auto) operator[](this Self&& self, std::size_t row, std::size_t col) {
+            assert(row < self.rows_);
+            assert(col < self.cols_);
+            return std::forward<Self>(self).data_[(row * self.cols_) + col];
         }
         std::size_t rows() const {
             return rows_;
@@ -41,13 +38,10 @@ namespace multidimensional_subscript_operator_ {
     template<typename T, std::size_t Z, std::size_t Y, std::size_t X>
     class Array3D {
     public:
-        T &operator[](std::size_t z, std::size_t y, std::size_t x) {
+        template<typename Self>
+        decltype(auto) operator[](this Self&& self, std::size_t z, std::size_t y, std::size_t x) {
             assert(x < X and y < Y and z < Z);
-            return data_[(z * Y * X) + (y * X) + x];
-        }
-        const T &operator[](std::size_t z, std::size_t y, std::size_t x) const {
-            assert(x < X and y < Y and z < Z);
-            return data_[(z * Y * X) + (y * X) + x];
+            return std::forward<Self>(self).data_[(z * Y * X) + (y * X) + x];
         }
 
     private:

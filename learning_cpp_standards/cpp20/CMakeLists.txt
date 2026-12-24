@@ -82,7 +82,7 @@ cpp20_coroutines/fibonacci_coroutinue.cpp
 cpp20_coroutines/event_loop.cpp)
 
 # C++20中的约束与概念
-add_executable(cpp20_constraint cpp20_constraint/main.cpp cpp20_constraint/my_concept.cpp)
+add_executable(cpp20_constraint cpp20_constraint/main.cpp cpp20_constraint/my_concept.cpp cpp20_constraint/my_concept2.cpp)
 
 # C++20中的简写函数模板(abbreviated function template)
 add_executable(cpp20_abbreviated_function_template cpp20_abbreviated_function_template/main.cpp)

@@ -3,6 +3,8 @@
 #include <string>
 #include <type_traits>
 #include <utility>
+// C++23中引入的deducing this的使用
+// https://blog.csdn.net/fengbingchun/article/details/169651492
 
 namespace {
 
