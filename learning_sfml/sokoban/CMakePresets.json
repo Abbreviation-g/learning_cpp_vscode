@@ -32,14 +32,12 @@
     "buildPresets": [
         {
             "name": "mingwbuild",
-            "displayName": "Build with MinGW (C++23)",
-            "description": "Build the project using the mingw configure preset.",
+            "displayName": "Build Sokoban with MinGW (C++23)",
             "configurePreset": "mingw"
         },
         {
             "name": "clangbuild",
-            "displayName": "Build with Ninja/Clang (C++23)",
-            "description": "Build the project using the ninja-clang configure preset.",
+            "displayName": "Build Sokoban with Ninja/Clang (C++23)",
             "configurePreset": "ninja-clang"
         }
     ]

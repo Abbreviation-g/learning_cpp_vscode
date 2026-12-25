@@ -1,11 +1,12 @@
 {
     "version": "0.2.0",
     "configurations": [
-                {
-            "name": "调试 (src/main.cpp) (F5)",
+        {
+            "name": "调试 Tetris (F5)",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build/mingw/bin/main",
+            "preLaunchTask": "CMake: build (mingw build)",
+            "program": "${workspaceFolder}/build/mingw/bin/sokoban.exe",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
