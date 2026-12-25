@@ -1,0 +1,81 @@
+---
+# https://clang.llvm.org/extra/clang-tidy/index.html
+# 检查列表说明：
+# - -*：先禁用所有内置检查组，再按需启用下面的检查组。
+# - clang-analyzer-*：检查指针、内存和控制流等程序正确性问题。
+# - bugprone-*：检查容易出错或具有危险语义的代码写法。
+# - performance-*：检查不必要的拷贝、移动和低效实现。
+# - modernize-*：检查能否改写为现代 C++ 用法。
+# - readability-*：检查可读性、命名和代码表达方式。
+# - cppcoreguidelines-*：检查是否符合 C++ 核心指南。
+# - hicpp-*：检查是否符合 HIC++（High Integrity C++）规则。
+#
+# 以下以 - 开头的项目表示禁用对应检查：
+# - readability-make-member-function-const：不要求成员函数声明为 const。
+# - readability-use-std-min-max：不强制统一使用 std::min/std::max。
+# - bugprone-easily-swappable-parameters：不限制参数类型或位置容易混淆的情况。
+# - cppcoreguidelines-prefer-member-initializer：不强制使用成员初始化列表。
+# - modernize-use-nodiscard：不强制要求函数标记 nodiscard。
+# - cppcoreguidelines-pro-bounds-constant-array-index：不进行此项常量数组下标检查。
+# - readability-magic-numbers：不将普通数字字面量视为魔法数字。
+# - cppcoreguidelines-avoid-magic-numbers：不启用核心指南的魔法数字检查。
+# - cppcoreguidelines-owning-memory：不启用旧式 owning-memory 所有权检查。
+# - performance-avoid-endl：允许使用 std::endl，不强制替换为 '\n'。
+# - hicpp-avoid-c-arrays：保留 C 风格数组兼容示例。
+# - cppcoreguidelines-pro-bounds-pointer-arithmetic：允许使用指针算术。
+# - cppcoreguidelines-avoid-c-arrays：不禁止核心指南中的 C 风格数组。
+# - modernize-avoid-c-arrays：不禁止 modernize 检查中的 C 风格数组用法。
+# - modernize-use-trailing-return-type：不强制使用尾置返回类型。
+# - readability-identifier-length：允许 i、n、v 等短变量名。
+Checks: >-
+  -*,
+  clang-analyzer-*,
+  bugprone-*,
+  performance-*,
+  modernize-*,
+  readability-*,
+  cppcoreguidelines-*,
+  hicpp-*,
+  -readability-make-member-function-const,
+  -readability-use-std-min-max,
+  -bugprone-easily-swappable-parameters,
+  -cppcoreguidelines-prefer-member-initializer,
+  -modernize-use-nodiscard,
+  -cppcoreguidelines-pro-bounds-constant-array-index,
+  -readability-magic-numbers,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-owning-memory,
+  -performance-avoid-endl,
+  -hicpp-avoid-c-arrays,
+  -cppcoreguidelines-pro-bounds-pointer-arithmetic,
+  -cppcoreguidelines-avoid-c-arrays,
+  -modernize-avoid-c-arrays,
+  -modernize-use-trailing-return-type,
+  -readability-identifier-length
+
+# 是否将诊断提升为错误：空字符串表示不将任何警告当作错误。
+# 填写 "*" 可将所有检查产生的警告都提升为错误。
+WarningsAsErrors: ''
+
+# 头文件过滤正则：.* 表示检查当前目标涉及的所有头文件。
+# 可以改为更具体的正则，仅对项目自身头文件运行检查。
+HeaderFilterRegex: '.*'
+
+# clang-tidy 修复代码时使用格式化配置：file 表示查找并使用项目的
+# .clang-format；找不到该文件时回退到 clang-tidy 的默认格式。
+FormatStyle: file
+
+# 检查项附加参数：用于调整特定检查的行为。
+CheckOptions:
+  # 尾置返回类型检查在宏展开处忽略相关规则。
+  - key: modernize-use-trailing-return-type.IgnoreMacros
+    value: 'true'
+  # 关闭标识符命名检查的严格模式。
+  - key: readability-identifier-naming.StrictMode
+    value: 'false'
+  # 标识符长度的最低变量名长度设置为 3。
+  # 但 readability-identifier-length 检查已在 Checks 中禁用，
+  # 因此当前配置不会按此选项拦截短变量名。
+  - key: readability-identifier-length.MinimumVariableNameLength
+    value: '3'
+...
