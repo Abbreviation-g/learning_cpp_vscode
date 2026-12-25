@@ -1,19 +1,22 @@
-#include <SFML/Graphics.hpp>
+#include "TetrisGame.hpp"
 
-int main() {
-    sf::RenderWindow window(sf::VideoMode({ 200, 200 }), "SFML works!");
-    sf::CircleShape shape(100.F);
-    shape.setFillColor(sf::Color::Green);
+#include <exception>
+#include <iostream>
 
-    while (window.isOpen()) {
-        while (const std::optional event = window.pollEvent()) {
-            if (event->is<sf::Event::Closed>()) {
-                window.close();
-            }
-        }
-
-        window.clear();
-        window.draw(shape);
-        window.display();
+int main()
+{
+    try
+    {
+        // 创建游戏并启动主循环，直到窗口关闭。
+        TetrisGame game;
+        game.run();
     }
+    catch (const std::exception& exception)
+    {
+        // 初始化或运行失败时输出错误原因，并以非零状态结束程序。
+        std::cerr << "Unable to start Tetris: " << exception.what() << '\n';
+        return 1;
+    }
+
+    return 0;
 }
